@@ -1,0 +1,926 @@
+{
+ "$schema": "https://raw.githubusercontent.com/AlejoMFernandez/kit-demos/main/docs/cliente.schema.json",
+ "id": "barine-cafe",
+ "nombre": "Barine Café",
+ "pais": "AR",
+ "idioma": "es",
+ "modo": "demo",
+ "whatsapp": "",
+ "instagram": "barinecafe",
+ "prefijoPedido": "BA",
+ "supabase": {
+  "url": "",
+  "anonKey": ""
+ },
+ "marca": {
+  "logo": "img/logo.svg",
+  "logoPanel": "img/logo-claro.svg",
+  "favicon": "img/favicon.png",
+  "logoClaro": "img/logo-claro.svg",
+  "isotipo": "img/sello.svg",
+  "colores": {
+   "fondo": "#FAF7F1",
+   "superficie": "#FFFFFF",
+   "texto": "#163E50",
+   "primario": "#2F6A88",
+   "sobrePrimario": "#FFFFFF",
+   "acento": "#B8913F",
+   "sobreAcento": "#163E50",
+   "borde": "#E4DACB"
+  },
+  "fuentes": {
+   "titulos": "'Bricolage', system-ui, sans-serif",
+   "texto": "'Nunito Sans', system-ui, sans-serif",
+   "googleFonts": "",
+   "css": "css/fuentes.css"
+  },
+  "estilo": {
+   "forma": "redondeada",
+   "radio": "20px",
+   "sombra": "suave",
+   "borde": "1.5px",
+   "mayusculas": false
+  }
+ },
+ "modulos": {
+  "carta": true,
+  "carrito": true,
+  "reservas": false,
+  "admin": true
+ },
+ "horarios": {
+  "lun": [
+   [
+    "08:30",
+    "20:00"
+   ]
+  ],
+  "mar": [],
+  "mie": [
+   [
+    "08:30",
+    "20:00"
+   ]
+  ],
+  "jue": [
+   [
+    "08:30",
+    "20:00"
+   ]
+  ],
+  "vie": [
+   [
+    "08:30",
+    "20:00"
+   ]
+  ],
+  "sab": [
+   [
+    "08:30",
+    "20:00"
+   ]
+  ],
+  "dom": [
+   [
+    "08:30",
+    "20:00"
+   ]
+  ]
+ },
+ "pedidos": {
+  "salidas": [
+   "efectivo"
+  ],
+  "tipos": [
+   "retiro"
+  ],
+  "envio": 0,
+  "minimo": 0,
+  "sinPrecio": "a_confirmar",
+  "aviso": "panel",
+  "retiroHoy": {
+   "cadaMin": 15,
+   "prepMin": 10,
+   "asap": true
+  }
+ },
+ "pagos": {
+  "mercadopago": {
+   "endpoint": "https://kit-demos-amf.vercel.app/api/mp-preference",
+   "modo": "sandbox"
+  }
+ },
+ "carta": {
+  "categorias": [
+   {
+    "id": "cafe-caliente",
+    "nombre": "Café caliente"
+   },
+   {
+    "id": "cafe-filtrado",
+    "nombre": "Café filtrado"
+   },
+   {
+    "id": "cafe-frio",
+    "nombre": "Café frío"
+   },
+   {
+    "id": "extras",
+    "nombre": "Extras"
+   },
+   {
+    "id": "te",
+    "nombre": "Té en hebras"
+   },
+   {
+    "id": "bebidas-frias",
+    "nombre": "Bebidas frías"
+   },
+   {
+    "id": "kanawa",
+    "nombre": "Jugos Kanawa"
+   },
+   {
+    "id": "pasteleria",
+    "nombre": "Pastelería"
+   },
+   {
+    "id": "tortas",
+    "nombre": "Tortas"
+   },
+   {
+    "id": "alfajores",
+    "nombre": "Alfajores"
+   },
+   {
+    "id": "salados",
+    "nombre": "Salados"
+   },
+   {
+    "id": "tostadas",
+    "nombre": "Tostadas y yogurt"
+   },
+   {
+    "id": "promos",
+    "nombre": "Promos"
+   },
+   {
+    "id": "grano",
+    "nombre": "Café para llevar a casa"
+   }
+  ],
+  "productos": [
+   {
+    "id": "espresso",
+    "categoria": "cafe-caliente",
+    "nombre": "Espresso",
+    "descripcion": "",
+    "precio": null,
+    "foto": "",
+    "etiquetas": []
+   },
+   {
+    "id": "lungo",
+    "categoria": "cafe-caliente",
+    "nombre": "Lungo",
+    "descripcion": "",
+    "precio": null,
+    "foto": "",
+    "etiquetas": []
+   },
+   {
+    "id": "doppio",
+    "categoria": "cafe-caliente",
+    "nombre": "Doppio",
+    "descripcion": "",
+    "precio": null,
+    "foto": "",
+    "etiquetas": []
+   },
+   {
+    "id": "magic",
+    "categoria": "cafe-caliente",
+    "nombre": "Magic",
+    "descripcion": "",
+    "precio": null,
+    "foto": "",
+    "etiquetas": []
+   },
+   {
+    "id": "americano",
+    "categoria": "cafe-caliente",
+    "nombre": "Americano",
+    "descripcion": "",
+    "precio": null,
+    "foto": "",
+    "etiquetas": []
+   },
+   {
+    "id": "latte",
+    "categoria": "cafe-caliente",
+    "nombre": "Latte",
+    "descripcion": "",
+    "precio": null,
+    "foto": "",
+    "etiquetas": []
+   },
+   {
+    "id": "capuccino",
+    "categoria": "cafe-caliente",
+    "nombre": "Capuccino",
+    "descripcion": "",
+    "precio": null,
+    "foto": "",
+    "etiquetas": []
+   },
+   {
+    "id": "flat-white",
+    "categoria": "cafe-caliente",
+    "nombre": "Flat White",
+    "descripcion": "",
+    "precio": null,
+    "foto": "",
+    "etiquetas": []
+   },
+   {
+    "id": "mocaccino",
+    "categoria": "cafe-caliente",
+    "nombre": "Mocaccino",
+    "descripcion": "",
+    "precio": null,
+    "foto": "",
+    "etiquetas": []
+   },
+   {
+    "id": "moccanutella",
+    "categoria": "cafe-caliente",
+    "nombre": "Moccanutella",
+    "descripcion": "",
+    "precio": null,
+    "foto": "",
+    "etiquetas": [
+     "casa"
+    ]
+   },
+   {
+    "id": "barine-baileys",
+    "categoria": "cafe-caliente",
+    "nombre": "Barine Baileys",
+    "descripcion": "",
+    "precio": null,
+    "foto": "",
+    "etiquetas": [
+     "casa"
+    ]
+   },
+   {
+    "id": "submarino",
+    "categoria": "cafe-caliente",
+    "nombre": "Submarino",
+    "descripcion": "",
+    "precio": null,
+    "foto": "",
+    "etiquetas": []
+   },
+   {
+    "id": "v60",
+    "categoria": "cafe-filtrado",
+    "nombre": "V60",
+    "descripcion": "",
+    "precio": null,
+    "foto": "",
+    "etiquetas": []
+   },
+   {
+    "id": "chemex",
+    "categoria": "cafe-filtrado",
+    "nombre": "Chemex",
+    "descripcion": "",
+    "precio": null,
+    "foto": "",
+    "etiquetas": []
+   },
+   {
+    "id": "aeropress",
+    "categoria": "cafe-filtrado",
+    "nombre": "Aeropress",
+    "descripcion": "",
+    "precio": null,
+    "foto": "",
+    "etiquetas": []
+   },
+   {
+    "id": "ice-latte",
+    "categoria": "cafe-frio",
+    "nombre": "Ice Latte",
+    "descripcion": "",
+    "precio": null,
+    "foto": "",
+    "etiquetas": []
+   },
+   {
+    "id": "ice-flat-white",
+    "categoria": "cafe-frio",
+    "nombre": "Ice Flat White",
+    "descripcion": "",
+    "precio": null,
+    "foto": "",
+    "etiquetas": []
+   },
+   {
+    "id": "espresso-tonic",
+    "categoria": "cafe-frio",
+    "nombre": "Espresso Tonic",
+    "descripcion": "",
+    "precio": null,
+    "foto": "",
+    "etiquetas": []
+   },
+   {
+    "id": "affogato",
+    "categoria": "cafe-frio",
+    "nombre": "Affogato",
+    "descripcion": "",
+    "precio": null,
+    "foto": "",
+    "etiquetas": []
+   },
+   {
+    "id": "ice-americano",
+    "categoria": "cafe-frio",
+    "nombre": "Ice Americano",
+    "descripcion": "",
+    "precio": null,
+    "foto": "",
+    "etiquetas": []
+   },
+   {
+    "id": "extra-shot",
+    "categoria": "extras",
+    "nombre": "Extra shot",
+    "descripcion": "",
+    "precio": null,
+    "foto": "",
+    "etiquetas": []
+   },
+   {
+    "id": "extra-leche-vegetal",
+    "categoria": "extras",
+    "nombre": "Extra leche vegetal",
+    "descripcion": "",
+    "precio": null,
+    "foto": "",
+    "etiquetas": []
+   },
+   {
+    "id": "te-love",
+    "categoria": "te",
+    "nombre": "Love",
+    "descripcion": "Pétalos de hibiscus, arándanos rojos, pasas de uva y cáscaras de naranja.",
+    "precio": null,
+    "foto": "",
+    "etiquetas": []
+   },
+   {
+    "id": "te-carrot",
+    "categoria": "te",
+    "nombre": "Carrot",
+    "descripcion": "Té rojo, baby carrots, canela en rama y vainilla.",
+    "precio": null,
+    "foto": "",
+    "etiquetas": []
+   },
+   {
+    "id": "te-christmas",
+    "categoria": "te",
+    "nombre": "Christmas",
+    "descripcion": "Té verde, té rojo, estrella de anís, naranja, lemongrass y vainilla.",
+    "precio": null,
+    "foto": "",
+    "etiquetas": []
+   },
+   {
+    "id": "te-negro",
+    "categoria": "te",
+    "nombre": "Negro",
+    "descripcion": "Orgánico.",
+    "precio": null,
+    "foto": "",
+    "etiquetas": []
+   },
+   {
+    "id": "agua-mineral",
+    "categoria": "bebidas-frias",
+    "nombre": "Agua mineral",
+    "descripcion": "",
+    "precio": null,
+    "foto": "",
+    "etiquetas": []
+   },
+   {
+    "id": "limonada",
+    "categoria": "bebidas-frias",
+    "nombre": "Limonada",
+    "descripcion": "",
+    "precio": null,
+    "foto": "",
+    "etiquetas": []
+   },
+   {
+    "id": "exprimido-de-naranja",
+    "categoria": "bebidas-frias",
+    "nombre": "Exprimido de naranja",
+    "descripcion": "",
+    "precio": null,
+    "foto": "",
+    "etiquetas": []
+   },
+   {
+    "id": "kanawa-remolacha",
+    "categoria": "kanawa",
+    "nombre": "Remolacha, naranja y jengibre",
+    "descripcion": "Con limón. Prensado en frío, 100 % natural.",
+    "precio": null,
+    "foto": "",
+    "etiquetas": []
+   },
+   {
+    "id": "kanawa-maracuya",
+    "categoria": "kanawa",
+    "nombre": "Maracuyá, naranja y menta",
+    "descripcion": "Con frutilla. Prensado en frío, 100 % natural.",
+    "precio": null,
+    "foto": "",
+    "etiquetas": []
+   },
+   {
+    "id": "kanawa-verde",
+    "categoria": "kanawa",
+    "nombre": "Verde, naranja y jengibre",
+    "descripcion": "Kale, apio, perejil, espinaca y pepino. Prensado en frío.",
+    "precio": null,
+    "foto": "",
+    "etiquetas": []
+   },
+   {
+    "id": "kanawa-zanahoria",
+    "categoria": "kanawa",
+    "nombre": "Zanahoria, chía y pomelo",
+    "descripcion": "Con naranja y jengibre. Prensado en frío, 100 % natural.",
+    "precio": null,
+    "foto": "",
+    "etiquetas": []
+   },
+   {
+    "id": "medialuna",
+    "categoria": "pasteleria",
+    "nombre": "Medialuna",
+    "descripcion": "",
+    "precio": null,
+    "foto": "",
+    "etiquetas": []
+   },
+   {
+    "id": "croissant",
+    "categoria": "pasteleria",
+    "nombre": "Croissant",
+    "descripcion": "",
+    "precio": null,
+    "foto": "img/carta/croissant.webp",
+    "etiquetas": []
+   },
+   {
+    "id": "chipa",
+    "categoria": "pasteleria",
+    "nombre": "Chipá",
+    "descripcion": "",
+    "precio": null,
+    "foto": "",
+    "etiquetas": []
+   },
+   {
+    "id": "canasta-de-avellanas",
+    "categoria": "pasteleria",
+    "nombre": "Canasta de avellanas",
+    "descripcion": "",
+    "precio": null,
+    "foto": "",
+    "etiquetas": []
+   },
+   {
+    "id": "danesa-del-dia",
+    "categoria": "pasteleria",
+    "nombre": "Danesa del día",
+    "descripcion": "",
+    "precio": null,
+    "foto": "img/carta/danesa.webp",
+    "etiquetas": []
+   },
+   {
+    "id": "roll-de-canela",
+    "categoria": "pasteleria",
+    "nombre": "Roll de canela",
+    "descripcion": "Con o sin frosting.",
+    "precio": null,
+    "foto": "img/carta/roll.webp",
+    "etiquetas": []
+   },
+   {
+    "id": "croissant-de-nutella",
+    "categoria": "pasteleria",
+    "nombre": "Croissant de Nutella",
+    "descripcion": "",
+    "precio": null,
+    "foto": "",
+    "etiquetas": []
+   },
+   {
+    "id": "pan-de-chocolate",
+    "categoria": "pasteleria",
+    "nombre": "Pan de chocolate",
+    "descripcion": "",
+    "precio": null,
+    "foto": "img/carta/panchoco.webp",
+    "etiquetas": []
+   },
+   {
+    "id": "budin-por-porcion",
+    "categoria": "pasteleria",
+    "nombre": "Budín por porción",
+    "descripcion": "",
+    "precio": null,
+    "foto": "",
+    "etiquetas": []
+   },
+   {
+    "id": "crumble-del-dia",
+    "categoria": "pasteleria",
+    "nombre": "Crumble del día",
+    "descripcion": "",
+    "precio": null,
+    "foto": "img/carta/crumble.webp",
+    "etiquetas": []
+   },
+   {
+    "id": "galleta-clasica",
+    "categoria": "pasteleria",
+    "nombre": "Galleta clásica",
+    "descripcion": "",
+    "precio": null,
+    "foto": "img/carta/cookie.webp",
+    "etiquetas": []
+   },
+   {
+    "id": "galleta-rellenos-varios",
+    "categoria": "pasteleria",
+    "nombre": "Galleta (rellenos varios)",
+    "descripcion": "",
+    "precio": null,
+    "foto": "img/carta/choco.webp",
+    "etiquetas": []
+   },
+   {
+    "id": "galleta-rellena-pistacho-o-ferrero",
+    "categoria": "pasteleria",
+    "nombre": "Galleta rellena (pistacho o ferrero)",
+    "descripcion": "",
+    "precio": null,
+    "foto": "img/carta/blanca.webp",
+    "etiquetas": []
+   },
+   {
+    "id": "tres-delicias",
+    "categoria": "tortas",
+    "nombre": "Tres delicias",
+    "descripcion": "Porción. Solo en Soler.",
+    "precio": null,
+    "foto": "",
+    "etiquetas": [],
+    "soloSucursales": [
+     "palermo"
+    ]
+   },
+   {
+    "id": "humeda-de-chocolate",
+    "categoria": "tortas",
+    "nombre": "Húmeda de chocolate",
+    "descripcion": "Porción. Solo en Soler.",
+    "precio": null,
+    "foto": "",
+    "etiquetas": [],
+    "soloSucursales": [
+     "palermo"
+    ]
+   },
+   {
+    "id": "cheesecake-de-frutos-rojos",
+    "categoria": "tortas",
+    "nombre": "Cheesecake de frutos rojos",
+    "descripcion": "Porción. Solo en Soler.",
+    "precio": null,
+    "foto": "",
+    "etiquetas": [],
+    "soloSucursales": [
+     "palermo"
+    ]
+   },
+   {
+    "id": "alf-avellanas",
+    "categoria": "alfajores",
+    "nombre": "Avellanas y dulce de leche",
+    "descripcion": "",
+    "precio": null,
+    "foto": "",
+    "etiquetas": []
+   },
+   {
+    "id": "alf-maicena",
+    "categoria": "alfajores",
+    "nombre": "Maicena y dulce de leche",
+    "descripcion": "",
+    "precio": null,
+    "foto": "",
+    "etiquetas": []
+   },
+   {
+    "id": "alf-pistacho",
+    "categoria": "alfajores",
+    "nombre": "Pistacho con chocolate blanco",
+    "descripcion": "Con corazón de frambuesa.",
+    "precio": null,
+    "foto": "",
+    "etiquetas": []
+   },
+   {
+    "id": "alf-limon",
+    "categoria": "alfajores",
+    "nombre": "Limón y chocolate blanco",
+    "descripcion": "",
+    "precio": null,
+    "foto": "",
+    "etiquetas": []
+   },
+   {
+    "id": "alf-mdp-choco",
+    "categoria": "alfajores",
+    "nombre": "Mar del Plata con chocolate",
+    "descripcion": "",
+    "precio": null,
+    "foto": "",
+    "etiquetas": []
+   },
+   {
+    "id": "alf-mdp-merengue",
+    "categoria": "alfajores",
+    "nombre": "Mar del Plata con merengue",
+    "descripcion": "",
+    "precio": null,
+    "foto": "",
+    "etiquetas": []
+   },
+   {
+    "id": "alf-coco",
+    "categoria": "alfajores",
+    "nombre": "Coco y dulce de leche",
+    "descripcion": "",
+    "precio": null,
+    "foto": "",
+    "etiquetas": []
+   },
+   {
+    "id": "canasta-capresse",
+    "categoria": "salados",
+    "nombre": "Canasta capresse",
+    "descripcion": "",
+    "precio": null,
+    "foto": "",
+    "etiquetas": []
+   },
+   {
+    "id": "scon-de-queso-azul",
+    "categoria": "salados",
+    "nombre": "Scon de queso azul",
+    "descripcion": "",
+    "precio": null,
+    "foto": "",
+    "etiquetas": []
+   },
+   {
+    "id": "medialuna-de-jyq",
+    "categoria": "salados",
+    "nombre": "Medialuna de JyQ",
+    "descripcion": "",
+    "precio": null,
+    "foto": "",
+    "etiquetas": []
+   },
+   {
+    "id": "croissant-de-jyq",
+    "categoria": "salados",
+    "nombre": "Croissant de JyQ",
+    "descripcion": "",
+    "precio": null,
+    "foto": "",
+    "etiquetas": []
+   },
+   {
+    "id": "tostado-de-jyq",
+    "categoria": "salados",
+    "nombre": "Tostado de JyQ",
+    "descripcion": "",
+    "precio": null,
+    "foto": "",
+    "etiquetas": []
+   },
+   {
+    "id": "tostada-palta",
+    "categoria": "tostadas",
+    "nombre": "Palta y hummus",
+    "descripcion": "Tostada con palta, hummus de remolacha y tomates cherry.",
+    "precio": null,
+    "foto": "",
+    "etiquetas": []
+   },
+   {
+    "id": "tostadas-mermelada",
+    "categoria": "tostadas",
+    "nombre": "Tostadas con mermelada y queso crema",
+    "descripcion": "",
+    "precio": null,
+    "foto": "",
+    "etiquetas": []
+   },
+   {
+    "id": "yogurt",
+    "categoria": "tostadas",
+    "nombre": "Yogurt natural",
+    "descripcion": "Con granola artesanal y frutas de estación.",
+    "precio": null,
+    "foto": "",
+    "etiquetas": []
+   },
+   {
+    "id": "promo-1-cafe-2-medialunas",
+    "categoria": "promos",
+    "nombre": "1 café + 2 medialunas",
+    "descripcion": "Americano, latte o capuccino.",
+    "precio": null,
+    "foto": "",
+    "etiquetas": []
+   },
+   {
+    "id": "promo-1-cafe-1-croissant-de-jy",
+    "categoria": "promos",
+    "nombre": "1 café + 1 croissant de JyQ",
+    "descripcion": "Americano, latte o capuccino.",
+    "precio": null,
+    "foto": "",
+    "etiquetas": []
+   },
+   {
+    "id": "promo-1-cafe-1-cookie-clasica",
+    "categoria": "promos",
+    "nombre": "1 café + 1 cookie clásica",
+    "descripcion": "Americano, latte o capuccino.",
+    "precio": null,
+    "foto": "",
+    "etiquetas": []
+   },
+   {
+    "id": "promo-1-cafe-1-porcion-de-tort",
+    "categoria": "promos",
+    "nombre": "1 café + 1 porción de torta",
+    "descripcion": "Americano, latte o capuccino. Tortas solo en Soler.",
+    "precio": null,
+    "foto": "",
+    "etiquetas": [],
+    "soloSucursales": [
+     "palermo"
+    ]
+   },
+   {
+    "id": "promo-promo-para-2",
+    "categoria": "promos",
+    "nombre": "Promo para 2",
+    "descripcion": "2 cafés + 1 croissant de JyQ + 1 budín a elección.",
+    "precio": null,
+    "foto": "",
+    "etiquetas": []
+   },
+   {
+    "id": "cuarto-cafe",
+    "categoria": "grano",
+    "nombre": "¼ de café",
+    "descripcion": "Bolsa de 250 g. Consultá la variedad del momento.",
+    "precio": null,
+    "foto": "img/carta/macondo.webp",
+    "etiquetas": []
+   }
+  ]
+ },
+ "textos": {
+  "tuPedido": "Tu bandeja",
+  "verPedido": "Ver bandeja",
+  "carritoVacio": "Todavía no sumaste nada a la bandeja.",
+  "porEfectivo": "Pagás al retirar",
+  "porEfectivoSubSin": "Lo pagás en el mostrador cuando lo retirás",
+  "avisoSinPrecio": "Los precios se cargan desde el panel: mientras tanto, el local te los confirma al retirar.",
+  "pedidoListoPanel": "Tu código es {codigo}. La casa que elegiste ya lo tiene en su panel: pasá a retirarlo."
+ },
+ "sucursales": [
+  {
+   "id": "palermo",
+   "nombre": "Palermo",
+   "direccion": "Soler 4658",
+   "barrio": "Palermo",
+   "whatsapp": "",
+   "mapa": "https://www.google.com/maps/place/Barine+-+caf%C3%A9+de+especialidad/@-34.5871496,-58.4249735,17z",
+   "horarios": {
+    "lun": [
+     [
+      "08:30",
+      "20:00"
+     ]
+    ],
+    "mar": [],
+    "mie": [
+     [
+      "08:30",
+      "20:00"
+     ]
+    ],
+    "jue": [
+     [
+      "08:30",
+      "20:00"
+     ]
+    ],
+    "vie": [
+     [
+      "08:30",
+      "20:00"
+     ]
+    ],
+    "sab": [
+     [
+      "08:30",
+      "20:00"
+     ]
+    ],
+    "dom": [
+     [
+      "08:30",
+      "20:00"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "recoleta",
+   "nombre": "Recoleta",
+   "direccion": "Juncal 2614",
+   "barrio": "Recoleta",
+   "whatsapp": "",
+   "mapa": "https://www.google.com/maps/place/Barine+-+caf%C3%A9+de+especialidad/@-34.5903058,-58.4035577,17z",
+   "horarios": {
+    "lun": [
+     [
+      "07:30",
+      "20:00"
+     ]
+    ],
+    "mar": [
+     [
+      "07:30",
+      "20:00"
+     ]
+    ],
+    "mie": [
+     [
+      "07:30",
+      "20:00"
+     ]
+    ],
+    "jue": [
+     [
+      "07:30",
+      "20:00"
+     ]
+    ],
+    "vie": [
+     [
+      "07:30",
+      "20:00"
+     ]
+    ],
+    "sab": [
+     [
+      "07:30",
+      "20:00"
+     ]
+    ],
+    "dom": []
+   }
+  }
+ ]
+}
