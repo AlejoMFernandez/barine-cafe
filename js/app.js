@@ -46,6 +46,13 @@
     document.body.classList.toggle('ocultar-pill', innerWidth < 768 && zonas.size > 0);
   }, { threshold: 0.25 });
   ['#inicio', '.mesa'].forEach((s) => { const el = $(s); el && ioPill.observe(el); });
+  const ioHojas = new IntersectionObserver((es) => es.forEach((e) => document.body.classList.toggle('ocultar-solo-pill', innerWidth < 768 && e.isIntersecting)), { threshold: 0.1 });
+  const hojasEl = $('.hojas'); hojasEl && ioHojas.observe(hojasEl);
+  // en el pie (crédito) se esconde siempre; después del hero queda chica (solo el punto)
+  const ioPie = new IntersectionObserver((es) => es.forEach((e) => document.body.classList.toggle('ocultar-pill-siempre', e.isIntersecting)), { threshold: 0 });
+  const pie = $('.pie'); pie && ioPie.observe(pie);
+  const achicarPill = () => { const p = $('.kit-demo-pill'); if (p) p.classList.toggle('mini', scrollY > innerHeight * 0.6); };
+  addEventListener('scroll', () => requestAnimationFrame(achicarPill), { passive: true });
 
   /* ---------- barra ---------- */
   const pintarTope = () => tope.classList.toggle('solida', scrollY > 40);
@@ -59,14 +66,14 @@
     else { document.body.style.position = ''; document.body.style.top = ''; document.body.style.left = ''; document.body.style.right = ''; scrollTo({ top: yMenu, behavior: 'instant' }); }
   };
   function abrirMenu() {
-    menu.hidden = false; menu.classList.remove('cierra'); abrirBtn.setAttribute('aria-expanded', 'true');
+    document.documentElement.classList.add('menu-on'); menu.hidden = false; menu.classList.remove('cierra'); abrirBtn.setAttribute('aria-expanded', 'true');
     $$('.menu__links a', menu).forEach((a, i) => a.style.setProperty('--i', i));
     bloquear(true); setTimeout(() => $('[data-menu-cerrar]', menu).focus(), 60);
   }
   function cerrarMenu(destino) {
     if (menu.hidden) return;
     abrirBtn.setAttribute('aria-expanded', 'false');
-    const fin = () => { menu.hidden = true; bloquear(false); if (destino) { const t = $(destino); t && t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); } else abrirBtn.focus(); };
+    const fin = () => { menu.hidden = true; document.documentElement.classList.remove('menu-on'); bloquear(false); if (destino) { const t = $(destino); t && t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); } else abrirBtn.focus(); };
     if (reduce) return fin();
     menu.classList.add('cierra'); setTimeout(fin, 430);
   }
@@ -202,7 +209,9 @@
       $('[data-f-foto]', ficha).src = $('img', li).src;
       $('[data-f-nombre]', ficha).textContent = li.dataset.nombre;
       $('[data-f-desc]', ficha).textContent = li.dataset.desc;
-      $('[data-f-donde]', ficha).textContent = li.dataset.donde;
+      const pr = document.querySelector(`[data-kit-qty="${actual}"]`)?.closest('.it')?.querySelector('.it__p')?.textContent || 'A confirmar';
+      $('[data-f-precio]', ficha).textContent = pr;
+      $('[data-f-donde]', ficha).textContent = innerWidth < 768 ? `${pr} · ${li.dataset.donde}` : li.dataset.donde;
       ficha.style.top = (taza.offsetTop + taza.offsetHeight * (innerWidth < 768 ? 0.7 : 0.74)) + 'px';
       ficha.hidden = false; pista.style.visibility = 'hidden'; pintarMas();
       ficha.style.animation = 'none'; void ficha.offsetWidth; ficha.style.animation = '';

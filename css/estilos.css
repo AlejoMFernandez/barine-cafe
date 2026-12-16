@@ -86,7 +86,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr)}
 .menu__x{position:fixed;top:calc(16px + env(safe-area-inset-top));right:var(--pad);width:52px;height:52px;border-radius:50%;border:2px solid rgba(255,255,255,.6);background:transparent;color:#fff;font-size:30px;line-height:1}
 .menu__links{display:flex;flex-direction:column;gap:4px}
 .menu__links a{display:flex;align-items:baseline;gap:16px;padding:6px 0;font:700 clamp(32px,6.4vw,72px)/1.05 var(--tit);font-stretch:88%;letter-spacing:-.02em;text-decoration:none;color:#fff;opacity:0;transform:translateY(16px);animation:sube .5s ease forwards;animation-delay:calc(.2s + var(--i)*45ms)}
-.menu__links a span{font:700 14px/1 var(--txt);color:#DCE8EF;letter-spacing:.1em;min-width:26px}
+.menu__links a span{font:700 14px/1 var(--txt);color:#fff;letter-spacing:.1em;min-width:26px}
 @media (hover:hover){.menu__links a:hover{color:#E7C98A}}
 @keyframes sube{to{opacity:1;transform:none}}
 .menu__pie{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;font-size:16px}
@@ -274,23 +274,23 @@ main{display:grid;grid-template-columns:minmax(0,1fr)}
 .latte__nota a{color:var(--esmalte);font-weight:700}
 .lugar__texto p:last-child{margin-top:18px;font-size:clamp(18px,1.6vw,21px)}
 @media (min-width:900px){
-  .galeria{display:grid;overflow:visible;margin:40px 0 0;padding:0;cursor:default;gap:clamp(16px,2vw,28px);grid-template-columns:repeat(12,minmax(0,1fr));align-items:start}
+  .galeria{display:grid;overflow:visible;margin:40px 0 clamp(40px,5vw,80px);padding:0;cursor:default;gap:clamp(16px,2vw,28px);grid-template-columns:repeat(12,minmax(0,1fr));align-items:start}
   .foto{width:auto;max-width:none}
   .galeria--latte .f1{grid-column:1 / 5}
   .galeria--latte .f2{grid-column:5 / 8;margin-top:90px}
   .galeria--latte .f3{grid-column:8 / 13;margin-top:20px}
-  .galeria--latte .f4{grid-column:1 / 4;margin-top:-40px}
+  .galeria--latte .f4{grid-column:1 / 4;margin-top:0}
   .galeria--latte .f5{grid-column:4 / 7;margin-top:40px}
-  .galeria--latte .f6{grid-column:7 / 10;margin-top:-20px}
+  .galeria--latte .f6{grid-column:7 / 10;margin-top:10px}
   .galeria--latte .f7{grid-column:10 / 13;margin-top:60px}
   .galeria--latte .f1 img,.galeria--latte .f3 img{aspect-ratio:1}
   .galeria--lugar .g1{grid-column:1 / 6}
   .galeria--lugar .g2{grid-column:6 / 9;margin-top:70px}
-  .galeria--lugar .g3{grid-column:9 / 13;margin-top:-10px}
-  .galeria--lugar .g4{grid-column:1 / 4;margin-top:-30px}
+  .galeria--lugar .g3{grid-column:9 / 13;margin-top:0}
+  .galeria--lugar .g4{grid-column:1 / 4;margin-top:0}
   .galeria--lugar .g5{grid-column:4 / 8;margin-top:30px}
   .galeria--lugar .g6{grid-column:8 / 10;margin-top:70px}
-  .galeria--lugar .g7{grid-column:10 / 13;margin-top:-50px}
+  .galeria--lugar .g7{grid-column:10 / 13;margin-top:10px}
   .galeria--lugar .g8{grid-column:1 / 4;margin-top:-140px;display:none}
   .galeria--lugar .g1 img{aspect-ratio:5/4}
   .galeria--lugar .g5 img{aspect-ratio:4/3}
@@ -354,7 +354,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr)}
 .horas tr.hoy th::after{content:" · hoy";font-weight:800}
 .sede__acc{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:14px}
 .llegar__mapa{position:relative;min-height:440px;border-radius:30px 34px 28px 32px;overflow:hidden;background:var(--loza);box-shadow:var(--sombra)}
-.mapa{position:absolute;inset:0}
+.mapa,.llegar__mapa .mapa[data-kit-mapa]{position:absolute;inset:0;height:auto}
 .pin{display:block;width:52px;height:64px;position:relative}
 .pin img{width:52px;height:52px;border-radius:50%;box-shadow:0 8px 18px -6px rgba(22,62,80,.6);border:3px solid #fff}
 .pin::after{content:"";position:absolute;left:50%;bottom:0;width:14px;height:14px;background:#fff;transform:translateX(-50%) rotate(45deg);border-radius:2px;z-index:-1}
@@ -405,3 +405,45 @@ main{display:grid;grid-template-columns:minmax(0,1fr)}
 @media (max-width:767px){.ficha__precio{display:none}.ficha{grid-template-columns:80px minmax(0,1fr) auto}.ficha__foto{width:80px;height:80px}}
 .kit-fab{transition:opacity .3s,transform .3s}
 .ocultar-pill .kit-fab{opacity:0!important;pointer-events:none;transform:translateY(16px)}
+
+/* revisión: carta en el celu sin saltos (todas las hojas ocupan la misma celda) */
+@media (max-width:999px){
+  .hoja{display:block;grid-area:1 / 1;align-self:start;visibility:hidden}
+  .hoja.is-on{visibility:visible}
+  .hoja .kit-item.it{padding:7px 0!important}
+  .hoja .it__foto{display:none}
+  .it__d{line-height:1.35}
+}
+/* revisión: botones del carrito de 44 px */
+.kit-root .kit-step button{width:44px;height:44px}
+/* revisión: ficha del WOW en el celu, nombre en dos renglones y precio visible */
+@media (max-width:767px){
+  .ficha{align-items:center}
+  .ficha__nombre{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:19px}
+  .ficha__desc{-webkit-line-clamp:1;height:1.4em;margin-top:4px}
+}
+/* revisión: la píldora del panel queda chica (solo el punto) y se esconde en el pie y con el menú abierto */
+.kit-demo-pill.mini{font-size:0;gap:0;width:46px;height:46px;min-height:46px;padding:0;justify-content:center}
+.kit-demo-pill.mini>span[aria-hidden]{display:none}
+@media (hover:hover){.kit-demo-pill.mini:hover,.kit-demo-pill.mini:focus-visible{font-size:.8rem;gap:.5rem;width:auto;padding:.55rem .9rem}.kit-demo-pill.mini:hover>span[aria-hidden]{display:inline}}
+.kit-demo-pill.mini:focus-visible{font-size:.8rem;gap:.5rem;width:auto;padding:.55rem .9rem}
+.ocultar-pill-siempre .kit-demo-pill{opacity:0!important;pointer-events:none;transform:translateY(16px)}
+.menu-on .kit-demo-pill,.menu-on .kit-fab{opacity:0!important;pointer-events:none}
+/* revisión: en el celu el rótulo de cada casa es angosto y apenas toca el borde del plato */
+@media (max-width:767px){
+  .casa__rotulo{max-width:136px;white-space:normal;padding:10px 12px;gap:4px;bottom:6%}
+  .casa__barrio{font-size:21px}
+  .casa__dir{font-size:13.5px}
+  .casa .estado{max-width:112px;font-size:12px;padding:5px 9px}
+}
+/* revisión: las montañas se ven enteras (marrón y capas azules), achatadas en una banda */
+.carta__montanas{object-fit:fill}
+@media (min-width:1000px){.carta__montanas{margin-top:-110px;height:clamp(170px,19vw,300px)}}
+@media (max-width:767px){.casa__rotulo{max-width:150px}.casa .estado{max-width:128px}}
+.pie__montanas{object-fit:fill}
+@media (max-width:767px){.carta__montanas{display:none}.carta{padding-bottom:56px}}
+.kit-mapa .leaflet-control-attribution{padding:3px 10px!important;border-radius:8px 0 0 0}
+@media (max-width:767px){.carta{padding-top:64px}.hoja{padding:20px 18px 12px}.cat-t{margin:14px 0 4px}.carta__cab{margin-bottom:14px;gap:12px}.hojas-pie{margin-top:10px}}
+@media (max-width:999px){.hoja:not(.is-on),.hoja:not(.is-on) *{visibility:hidden!important;pointer-events:none!important}}
+.ocultar-solo-pill .kit-demo-pill{opacity:0!important;pointer-events:none}
+@media (max-width:767px){.ficha__donde{white-space:normal;font-size:11.5px;letter-spacing:.04em}}
