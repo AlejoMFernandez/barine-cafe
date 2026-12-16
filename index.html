@@ -27,9 +27,9 @@
   (function(){var d=document.documentElement;d.classList.add('js');
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&new URLSearchParams(location.search).get('intro')!=='0')d.classList.add('con-intro');})();
 </script>
-<link rel="stylesheet" href="kit/kit.css?v=8">
-<link rel="stylesheet" href="css/fuentes.css?v=8">
-<link rel="stylesheet" href="css/estilos.css?v=8">
+<link rel="stylesheet" href="kit/kit.css?v=9">
+<link rel="stylesheet" href="css/fuentes.css?v=9">
+<link rel="stylesheet" href="css/estilos.css?v=9">
 </head>
 <body>
 
@@ -328,9 +328,9 @@
   <p class="visor__cuenta" data-visor-cuenta></p>
 </div>
 
-<script src="js/app.js?v=8" defer></script>
+<script src="js/app.js?v=9" defer></script>
 <script type="module">
-  import { initKit } from './kit/kit.js?v=8';
+  import { initKit } from './kit/kit.js?v=9';
   const asignadas = new Set([...document.querySelectorAll('[data-kit-categorias]')].flatMap((el) => el.dataset.kitCategorias.split(',')));
   const limpio = (x) => String(x || '').replace(/[<>&"]/g, '');
   const armar = (qty) => (p, ctx) => { const q = typeof qty === 'function' ? qty(p) : qty; return `
